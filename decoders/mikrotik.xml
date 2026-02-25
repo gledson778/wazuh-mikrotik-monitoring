@@ -1,0 +1,11 @@
+# Este código serve para o Wazuh entender que o log vindo do MikroTik via Syslog contém informações como o usuário e o IP de origem.
+
+<decoder name="mikrotik-custom">
+  <prematch>^mikrotik: </prematch>
+</decoder>
+
+<decoder name="mikrotik-detail">
+  <parent>mikrotik-custom</parent>
+  <regex>by usuario (\S+) via (\S+) from (\S+)</regex>
+  <order>user, protocol, srcip</order>
+</decoder>
