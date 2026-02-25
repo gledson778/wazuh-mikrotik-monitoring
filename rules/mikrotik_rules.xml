@@ -1,0 +1,9 @@
+# Esta é a regra que gera o alerta de nível 5 que vimos no seu dashboard quando o nome do roteador é alterado.
+
+<group name="mikrotik,security,">
+  <rule id="110005" level="5">
+    <decoded_as>mikrotik-custom</decoded_as>
+    <match>O nome do roteador foi alterado</match>
+    <description>MikroTik: O nome do roteador foi alterado pelo usuario $(user) via $(protocol) de $(srcip)</description>
+  </rule>
+</group>
